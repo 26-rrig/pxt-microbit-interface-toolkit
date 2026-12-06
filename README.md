@@ -1,12 +1,35 @@
-# PXT Micro:bit Interface Toolkit
+# Master micro:bit Extension
 
-**PXT Micro:bit Interface Toolkit** (`pxt-microbit-interface-toolkit`) is a unified MakeCode extension that combines two extensions into a single, integrated toolkit:
+This package combines two independent MakeCode extensions:
 
-- **`pxt-kitronik-128x64Display`** – Provides support for the Kitronik VIEW 128×64 OLED display, enabling graphical output, text rendering, and display-based interactions.
-- **`monitor-services`** – A custom extension that enables communication between a micro:bit and a connected mobile phone, allowing users to monitor, interact with, and remotely control both devices.
+- **Kitronik :VIEW 128x64 display** through the `kitronik_VIEW128x64` namespace
+- **Bluetooth monitor services** through the `monitorServices` namespace
 
-By merging these extensions, the toolkit brings together display functionality, device connectivity, monitoring, and remote control capabilities in one convenient package.
+Both namespaces are included in the one MakeCode extension, so no separate imports are needed after adding this package.
 
-The goal is to provide a more comprehensive and flexible development environment for micro:bit projects, making it easier to build applications that combine OLED graphics, Bluetooth communication, mobile device integration, and interactive hardware features.
+## Bluetooth monitor services
 
-**PXT Micro:bit Interface Toolkit** is designed to serve as a foundation for more advanced micro:bit applications, with room for additional features and integrations in the future.
+The monitor-services helpers use the built-in micro:bit Bluetooth APIs. The five services are accelerometer, buttons, I/O pins, LEDs, and temperature.
+
+The package starts all five services automatically when loaded. It also provides blocks to start one service, start all services, check whether a service was started by this package, count started services, and list their names.
+
+Because the MakeCode Bluetooth API has no matching stop operation, the status helpers track only services started through this package.
+
+## 128x64 display
+
+The `kitronik_VIEW128x64` namespace provides drawing, text, pixel, line, rectangle, glyph, graph, and display control blocks for the Kitronik 128x64 external display.
+
+Use `isDisplayAvailable()` before relying on display operations. Display operations initialize the selected external display only when used.
+
+Additional setup and plotting tutorials are included:
+
+- [Tutorial - Setup and basic functions](Tutorial_A_Setup_and_basic_function.md)
+- [Tutorial - Plot a graph](Tutorial_B_Plot_Graph.md)
+
+## Use as an extension
+
+Add this package through the MakeCode Extensions menu or by importing this repository URL. When the project loads, the Bluetooth monitor services start and the display namespace remains available for block or JavaScript use.
+
+## License
+
+The Kitronik 128x64 display driver retains its original MIT license in [LICENSE](LICENSE). The monitor-services code is supplied alongside this combined package.

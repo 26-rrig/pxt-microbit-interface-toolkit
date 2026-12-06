@@ -1,0 +1,36 @@
+{
+    "name": "master-extension",
+    "version": "1.0.0",
+    "description": "Combined Kitronik 128x64 display and micro:bit Bluetooth monitor-services extension.",
+    "dependencies": {
+        "core": "*",
+        "devices": "*",
+        "bluetooth": "*",
+        "microphone": "*"
+    },
+    "files": [
+        "README.md",
+        "main.ts",
+        "monitor-services.ts",
+        "main.py",
+        "main.blocks",
+        "Tutorial_A_Setup_and_basic_function.md",
+        "Tutorial_B_Plot_Graph.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "targetVersions": {
+        "branch": "v1.1.78",
+        "tag": "v1.1.78",
+        "commits": "https://github.com/Microsoft/pxt-microbit/commits/21e94c550395199a2900af1b8dc75baed5ca7105",
+        "target": "9.0.12",
+        "pxt": "4.1.41",
+        "targetId": "microbit"
+    },
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}
